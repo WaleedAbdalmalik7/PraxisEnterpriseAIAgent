@@ -3,15 +3,24 @@ from dataclasses import dataclass, field
 from typing import Literal
 from abc import ABC, abstractmethod
 
+from typing import Any
 
 @dataclass
 class Message:
     role: Literal["system", "user", "assistant","tool"]
     content: str
+
+@dataclass
+class ToolCall:
+    id:str
+    name:str
+    arguments:dict[str,Any]
+    raw_arguments:str
 @dataclass
 class LLMResponse:
-    content: str
+    content: str | None
     model: str
+    tool_calls:list[ToolCall]=field(default_factory=list)
     usage: dict[str, int] =field(default_factory=dict)
     raw_response: dict | None = None
 
@@ -23,5 +32,15 @@ class LLMProvider(ABC):
         messages:list[Message],
         temperature: float | None = None,
         model:str | None = None,
+    )-> LLMResponse:
+        ...
+    @abstractmethod
+    def chat_with_tools(
+        self,
+        messages:list[Message],
+        tools:list[Any],
+        temperature: float | None = None,
+        model:str | None = None,
+
     )-> LLMResponse:
         ...
