@@ -38,7 +38,10 @@ class Settings(BaseSettings):
 
 
     database_url: str = "postgresql+psycopg://praxis:praxis@localhost:5432/praxis_dev"
+    # ---------- Memory ----------
+    conversation_storage_dir: str = "data/conversations"
 
+    
     @property
     def llm_base_url(self) -> str:
         return {

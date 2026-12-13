@@ -1,5 +1,6 @@
 from __future__ import annotations
-from datetime import datetime, timedelta
+# from datetime import datetime, timezone
+from datetime import datetime, timezone as dt_timezone
 from typing import Any
 from zoneinfo import ZoneInfo
 from praxis.tools.base import Tool, ToolResult
@@ -38,7 +39,7 @@ class DateTimeTool(Tool):
         }
     def execute(self,*,format:str | None = None,timezone:str | None = None)-> ToolResult:
         try:
-            tz =ZoneInfo(timezone) if timezone else timezone.utc
+            tz = ZoneInfo(timezone) if timezone else dt_timezone.utc
             now =datetime.now(tz)
             formatted = now.strftime(format) if format else now.isoformat()
             return ToolResult(

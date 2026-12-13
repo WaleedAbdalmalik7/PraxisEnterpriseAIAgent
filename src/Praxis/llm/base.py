@@ -7,8 +7,18 @@ from typing import Any
 
 @dataclass
 class Message:
+    """A single message in a chat conversation.
+
+    Fields `tool_calls` and `tool_call_id` are only set for specific roles:
+    - assistant messages that include tool calls → tool_calls set
+    - tool messages (results) → tool_call_id set
+    - system/user messages → only role + content
+    """
     role: Literal["system", "user", "assistant","tool"]
-    content: str
+    content: str | None
+    tool_calls:list[ToolCall] | None = None
+    tool_call_id: str | None =None
+    
 
 @dataclass
 class ToolCall:

@@ -1,5 +1,5 @@
 from __future__ import annotations
-from multiprocessing.reduction import _register
+# from multiprocessing.reduction import _register
 
 from praxis.tools.base import Tool, ToolResult
 from praxis.tools.calculator import CalculatorTool
