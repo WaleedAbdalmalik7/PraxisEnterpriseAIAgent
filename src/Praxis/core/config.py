@@ -40,7 +40,13 @@ class Settings(BaseSettings):
     database_url: str = "postgresql+psycopg://praxis:praxis@localhost:5432/praxis_dev"
     # ---------- Memory ----------
     conversation_storage_dir: str = "data/conversations"
-
+  
+    # ---------- RAG (Phase 7) ----------
+    rag_embedding_model: str = "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2"
+    rag_vector_db_dir: str = "data/vector_db"
+    rag_chunk_size: int = Field(500, ge=100, le=2000)
+    rag_chunk_overlap: int = Field(50, ge=0, le=500)
+    rag_top_k: int = Field(4, ge=1, le=20)
     
     @property
     def llm_base_url(self) -> str:

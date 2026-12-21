@@ -44,3 +44,8 @@ uploads/
 chroma_db/
 
 data/conversations/
+
+
+# Vector database — لا يُرفع (بيانات المستندات)
+data/vector_db/
+data/sample_docs/

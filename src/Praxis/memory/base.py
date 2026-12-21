@@ -23,21 +23,20 @@ class ConversationStore(ABC):
         messages: list[Message],
         title: str | None = None,
     )->None:
-        """Save or update a conversation."""
         ...
     @abstractmethod
     def load(self, conversation_id: str) -> list[Message] | None:
-        """Load a conversation by ID. Returns None if not found."""
+        
         ...
     @abstractmethod
     def list_conversations(self) -> list[ConversationMetadata]:
-        """List all stored conversations (most recent first)."""
+        
         ...
     @abstractmethod
     def delete(self, conversation_id: str) -> bool:
-        """Delete a conversation. Returns True if it existed."""
+        
         ...
     @abstractmethod
     def exists(self, conversation_id: str) -> bool:
-        """Check if a conversation exists."""
+       
         ...

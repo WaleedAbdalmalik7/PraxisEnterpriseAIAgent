@@ -25,11 +25,20 @@ class Agent:
         self._conversation_id = conversation_id or str(uuid.uuid4())
 
         
+        # Keep actual tool instances for execution
+        self._tool_instances = (
+            {tool.name: tool for tool in tools}
+            if tools is not None
+            else None
+        )
+
+        # Build tool schemas for the LLM
         if tools is None:
             self._tools_schema = get_tools_schema()
         else:
-            self._tools_schema = [t.to_openai_schema() for t in tools]
-
+            self._tools_schema = [
+                tool.to_openai_schema() for tool in tools
+            ]
         
         if store and store.exists(self._conversation_id):
             loaded = store.load(self._conversation_id)
@@ -99,7 +108,10 @@ class Agent:
 
         return final_text
     def _execute_tool(self , call:ToolCall)->str:
-        tool =get_tool(call.name)
+        if self._tool_instances is not None:
+            tool = self._tool_instances.get(call.name)
+        else:
+            tool = get_tool(call.name)
         if tool is None:
             return f"Error: Tool '{call.name}' is not available."
         try:
