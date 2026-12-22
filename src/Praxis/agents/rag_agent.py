@@ -2,7 +2,8 @@
 from __future__ import annotations
 
 from praxis.agents.base import Agent
-from praxis.agents.rag_search import RAGSearchTool
+# from praxis.agents.rag_search import RAGSearchTool
+from praxis.tools.rag_search import RAGSearchTool
 
 
 class RAGAgent(Agent):
