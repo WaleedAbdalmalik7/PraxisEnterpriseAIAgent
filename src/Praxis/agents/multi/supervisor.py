@@ -5,7 +5,7 @@ from typing import Any
 from langchain_core.messages import AIMessage,HumanMessage,BaseMessage
 from praxis.agents.multi.state import AgentState
 from praxis.llm.base import LLMResponse, Message
-from praxis.llm.openai_compatible import OpenAICompatibleProvider
+from praxis.llm.providers.openai_compatible import OpenAICompatibleProvider
 
 AGENTS = {
     "rag_agent": {

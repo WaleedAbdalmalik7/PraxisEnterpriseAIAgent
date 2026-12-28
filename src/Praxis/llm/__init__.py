@@ -1,6 +1,6 @@
 """LLM provider package — abstract interface + factory."""
 from praxis.llm.base import LLMProvider,LLMResponse,Message
-from praxis.llm.openai_compatible import OpenAICompatibleProvider
+from praxis.llm.providers.openai_compatible import OpenAICompatibleProvider
 
 _provider_instance: LLMProvider | None = None
 def get_llm_provider() -> LLMProvider:
