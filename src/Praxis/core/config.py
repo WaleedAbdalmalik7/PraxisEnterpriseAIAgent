@@ -32,9 +32,9 @@ class Settings(BaseSettings):
     llm_request_timeout: int = Field(60, ge=1, le=600)
 
 
-    jwt_secret_key: SecretStr | None=None
+    jwt_secret_key: str = "super-secret-dev-key-change-me-in-production-12345"
     jwt_algorithm: str = "HS256"
-    jwt_access_token_expire_minutes: int =30
+    jwt_access_token_expire_minutes: int = 60 * 24  # 24 ساعة
 
 
     database_url: str = "postgresql+psycopg://praxis:praxis@localhost:5432/praxis_dev"
